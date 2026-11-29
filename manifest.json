@@ -1,1 +1,16 @@
-{"name":"Kurt Estacion · Senior Product Engineer","short_name":"Kurt Estacion","start_url":"/","display":"browser","background_color":"#151817","theme_color":"#151817","icons":[{"src":"favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{
+  "name": "Kurt Estacion · Senior Product Engineer",
+  "short_name": "Kurt Estacion",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f7f9f7",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
