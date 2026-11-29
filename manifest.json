@@ -3,13 +3,13 @@
   "short_name": "Kurt Estacion",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#f7f9f7",
+  "background_color": "#ffffff",
   "theme_color": "#ffffff",
   "icons": [
     {
-      "src": "favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "assets/assets/images/profile.jpg",
+      "sizes": "180x180",
+      "type": "image/jpeg",
       "purpose": "any"
     }
   ]

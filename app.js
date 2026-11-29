@@ -16,36 +16,16 @@ if ('serviceWorker' in navigator) {
   }).catch(() => { /* The portfolio remains usable if browser storage is unavailable. */ });
 }
 
-// Keep anchor destinations clear of the sticky header, including at text zoom.
+// Keep anchor headings clear of the navigation when text size changes.
 const header = document.querySelector('.site-header');
-const navigationLinks = [...document.querySelectorAll('nav a')];
-const sections = navigationLinks.map((link) => document.querySelector(link.hash));
-let navigationFrame = 0;
-
 function updateNavigation() {
-  navigationFrame = 0;
-  const headerHeight = header.getBoundingClientRect().height;
-  document.documentElement.style.setProperty('--header-height', `${headerHeight}px`);
-  let activeSection = null;
-  for (const section of [...sections].sort((a, b) => a.offsetTop - b.offsetTop)) {
-    if (section.getBoundingClientRect().top <= headerHeight + 80) activeSection = section;
-  }
-  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-    activeSection = document.querySelector('#contact');
-  }
-  for (const link of navigationLinks) {
-    if (activeSection && link.hash === `#${activeSection.id}`) {
-      link.setAttribute('aria-current', 'location');
-    } else {
-      link.removeAttribute('aria-current');
-    }
+  document.documentElement.style.setProperty('--header-height', `${header.getBoundingClientRect().height}px`);
+  for (const link of document.querySelectorAll('nav a')) {
+    if (link.hash === window.location.hash) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   }
 }
-
-function scheduleNavigationUpdate() {
-  if (!navigationFrame) navigationFrame = requestAnimationFrame(updateNavigation);
-}
-window.addEventListener('scroll', scheduleNavigationUpdate, { passive: true });
-window.addEventListener('resize', scheduleNavigationUpdate);
-if ('ResizeObserver' in window) new ResizeObserver(scheduleNavigationUpdate).observe(header);
+window.addEventListener('hashchange', updateNavigation);
+window.addEventListener('resize', updateNavigation);
+if ('ResizeObserver' in window) new ResizeObserver(updateNavigation).observe(header);
 updateNavigation();
