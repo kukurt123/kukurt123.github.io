@@ -37,16 +37,3 @@ if ('ResizeObserver' in window) {
   observer.observe(mobileNavigation);
 }
 updateNavigation();
-
-const previewDialog = document.querySelector('.screenshot-dialog');
-const previewButton = document.querySelector('.preview-button');
-previewButton.addEventListener('click', () => {
-  previewDialog.showModal();
-  document.body.classList.add('preview-open');
-});
-document.querySelector('.close-preview').addEventListener('click', () => previewDialog.close());
-previewDialog.addEventListener('close', () => document.body.classList.remove('preview-open'));
-previewDialog.addEventListener('click', (event) => {
-  const bounds = previewDialog.getBoundingClientRect();
-  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) previewDialog.close();
-});
