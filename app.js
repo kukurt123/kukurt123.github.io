@@ -16,16 +16,37 @@ if ('serviceWorker' in navigator) {
   }).catch(() => { /* The portfolio remains usable if browser storage is unavailable. */ });
 }
 
-// Keep anchor headings clear of the navigation when text size changes.
-const header = document.querySelector('.site-header');
+// Use the mobile bar height for anchor spacing; the desktop navigation is beside the content.
+const profilePanel = document.querySelector('.profile-panel');
+const mobileNavigation = document.querySelector('.mobile-nav');
 function updateNavigation() {
-  document.documentElement.style.setProperty('--header-height', `${header.getBoundingClientRect().height}px`);
+  const isMobile = window.matchMedia('(max-width: 760px)').matches;
+  const height = isMobile ? mobileNavigation.getBoundingClientRect().height : 0;
+  document.documentElement.style.setProperty('--nav-height', `${height}px`);
+  profilePanel.classList.toggle('is-tall', !isMobile && profilePanel.getBoundingClientRect().height > window.innerHeight - 80);
   for (const link of document.querySelectorAll('nav a')) {
-    if (link.hash === window.location.hash) link.setAttribute('aria-current', 'location');
+    if (link.hash === (window.location.hash || '#experience')) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
 }
 window.addEventListener('hashchange', updateNavigation);
 window.addEventListener('resize', updateNavigation);
-if ('ResizeObserver' in window) new ResizeObserver(updateNavigation).observe(header);
+if ('ResizeObserver' in window) {
+  const observer = new ResizeObserver(updateNavigation);
+  observer.observe(profilePanel);
+  observer.observe(mobileNavigation);
+}
 updateNavigation();
+
+const previewDialog = document.querySelector('.screenshot-dialog');
+const previewButton = document.querySelector('.preview-button');
+previewButton.addEventListener('click', () => {
+  previewDialog.showModal();
+  document.body.classList.add('preview-open');
+});
+document.querySelector('.close-preview').addEventListener('click', () => previewDialog.close());
+previewDialog.addEventListener('close', () => document.body.classList.remove('preview-open'));
+previewDialog.addEventListener('click', (event) => {
+  const bounds = previewDialog.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) previewDialog.close();
+});

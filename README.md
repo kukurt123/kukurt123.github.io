@@ -10,7 +10,9 @@ Personal portfolio at https://kukurt123.github.io, served directly by GitHub Pag
 
 Serve this directory with a local static HTTP server to preview. Browser verification should cover desktop and mobile layouts, navigation anchors, PDF download, resource loading, and retirement of the legacy worker without touching other GitHub Pages projects.
 
-Presentation: plain navigation, a brief introduction, employment history, one personal project, a compact skills list, and education. Contact and résumé links appear once in the introduction. No monogram, slogans, decorative mockups, or repeated project versions of employment history.
+Presentation: a persistent desktop profile panel, a mobile section bar, a highlighted current role, and grouped employment history. Each section has distinct content; contact links appear once. No monogram, slogans, invented metrics, or duplicate project versions of employment history.
+
+`media/orbit.png` shows the actual local Orbit interface with fictional sample listings and a mocked demo connection. It contains no real applications or candidate records. Visitors can enlarge it in a keyboard-accessible dialog.
 
 Content refreshed November 2026 from the owner's saved professional profile and résumé. Orbit is labelled as an in-development personal project. No certifications, performance metrics, or client endorsements are inferred.
 
